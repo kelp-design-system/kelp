@@ -1,0 +1,10 @@
+node_modules
+dist
+.turbo
+*.tsbuildinfo
+.DS_Store
+storybook-static
+coverage
+.local-packs
+.nx/cache
+.nx/workspace-data

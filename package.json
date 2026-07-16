@@ -1,0 +1,28 @@
+{
+  "name": "kelp-design-system",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "build": "nx run-many -t build",
+    "dev": "nx run-many -t dev --parallel",
+    "test": "nx run-many -t test",
+    "lint": "nx run-many -t lint",
+    "storybook": "nx run @kelp/storybook:storybook",
+    "clean": "nx run-many -t clean",
+    "affected:build": "nx affected -t build",
+    "affected:test": "nx affected -t test",
+    "graph": "nx graph"
+  },
+  "devDependencies": {
+    "@nx/js": "^22.7.5",
+    "@nx/react": "^22.7.5",
+    "nx": "^22.7.5",
+    "prettier": "^3.3.0",
+    "typescript": "^5.4.5"
+  },
+  "engines": {
+    "node": ">=18",
+    "pnpm": ">=9"
+  },
+  "packageManager": "pnpm@9.1.0"
+}

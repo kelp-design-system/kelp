@@ -1,0 +1,272 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kelp-space-2);
+  font-family: var(--kelp-font-family-base);
+  font-weight: var(--kelp-font-weight-regular);
+  line-height: var(--kelp-line-height-none);
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease,
+    box-shadow 150ms ease;
+  text-decoration: none;
+  user-select: none;
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--kelp-color-primary);
+  outline-offset: 2px;
+}
+
+.button:disabled,
+.button[aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ---- Sizes ---- */
+
+.sm {
+  font-size: var(--kelp-font-size-sm);
+  padding: var(--kelp-space-1) var(--kelp-space-3);
+  border-radius: var(--kelp-radius-control);
+  height: 32px;
+}
+
+.md {
+  font-size: var(--kelp-font-size-sm);
+  padding: var(--kelp-space-2) var(--kelp-space-4);
+  border-radius: var(--kelp-radius-control);
+  height: 40px;
+}
+
+.lg {
+  font-size: var(--kelp-font-size-md);
+  padding: var(--kelp-space-3) var(--kelp-space-6);
+  border-radius: var(--kelp-radius-control);
+  height: 48px;
+}
+
+/* ---- Variants (shape) x Colors (semantic) ---- */
+/* Each color role has 3 steps used consistently across variants:
+   base (normal) -> hover -> active. */
+
+/* Filled: solid background, steps through the ramp */
+.filled.primary {
+  background-color: var(--kelp-color-primary);
+  color: var(--kelp-color-on-primary);
+  border-color: var(--kelp-color-primary);
+}
+
+.filled.primary:hover:not(:disabled):not([aria-disabled='true']) {
+  background-color: var(--kelp-color-primary-hover);
+  border-color: var(--kelp-color-primary-hover);
+}
+
+.filled.primary:active:not(:disabled):not([aria-disabled='true']) {
+  background-color: var(--kelp-color-primary-active);
+  border-color: var(--kelp-color-primary-active);
+}
+
+.filled.secondary {
+  background-color: var(--kelp-color-secondary);
+  color: var(--kelp-color-on-secondary);
+  border-color: var(--kelp-color-secondary);
+}
+
+.filled.secondary:hover:not(:disabled):not([aria-disabled='true']) {
+  background-color: var(--kelp-color-secondary-hover);
+  border-color: var(--kelp-color-secondary-hover);
+}
+
+.filled.secondary:active:not(:disabled):not([aria-disabled='true']) {
+  background-color: var(--kelp-color-secondary-active);
+  border-color: var(--kelp-color-secondary-active);
+}
+
+.filled.danger {
+  background-color: var(--kelp-color-danger);
+  color: var(--kelp-color-on-danger);
+  border-color: var(--kelp-color-danger);
+}
+
+.filled.danger:hover:not(:disabled):not([aria-disabled='true']) {
+  background-color: var(--kelp-color-danger-hover);
+  border-color: var(--kelp-color-danger-hover);
+}
+
+.filled.danger:active:not(:disabled):not([aria-disabled='true']) {
+  background-color: var(--kelp-color-danger-active);
+  border-color: var(--kelp-color-danger-active);
+}
+
+/* Outline: transparent at rest, bordered in the color, tinted fill on interaction */
+.outline.primary {
+  background-color: transparent;
+  color: var(--kelp-color-primary);
+  border-color: var(--kelp-color-primary);
+}
+
+.outline.primary:hover:not(:disabled):not([aria-disabled='true']) {
+  background-color: var(--kelp-color-primary-tint);
+  color: var(--kelp-color-primary-hover);
+  border-color: var(--kelp-color-primary-hover);
+}
+
+.outline.primary:active:not(:disabled):not([aria-disabled='true']) {
+  background-color: var(--kelp-color-primary-tint-strong);
+  color: var(--kelp-color-primary-active);
+  border-color: var(--kelp-color-primary-active);
+}
+
+.outline.secondary {
+  background-color: transparent;
+  color: var(--kelp-color-secondary);
+  border-color: var(--kelp-color-secondary);
+}
+
+.outline.secondary:hover:not(:disabled):not([aria-disabled='true']) {
+  background-color: var(--kelp-color-secondary-tint);
+  color: var(--kelp-color-secondary-hover);
+  border-color: var(--kelp-color-secondary-hover);
+}
+
+.outline.secondary:active:not(:disabled):not([aria-disabled='true']) {
+  background-color: var(--kelp-color-secondary-tint-strong);
+  color: var(--kelp-color-secondary-active);
+  border-color: var(--kelp-color-secondary-active);
+}
+
+.outline.danger {
+  background-color: transparent;
+  color: var(--kelp-color-danger);
+  border-color: var(--kelp-color-danger);
+}
+
+.outline.danger:hover:not(:disabled):not([aria-disabled='true']) {
+  background-color: var(--kelp-color-danger-tint);
+  color: var(--kelp-color-danger-hover);
+  border-color: var(--kelp-color-danger-hover);
+}
+
+.outline.danger:active:not(:disabled):not([aria-disabled='true']) {
+  background-color: var(--kelp-color-danger-tint-strong);
+  color: var(--kelp-color-danger-active);
+  border-color: var(--kelp-color-danger-active);
+}
+
+/* Ghost: no border, transparent at rest, tinted fill on interaction */
+.ghost.primary {
+  background-color: transparent;
+  color: var(--kelp-color-primary);
+  border-color: transparent;
+}
+
+.ghost.primary:hover:not(:disabled):not([aria-disabled='true']) {
+  background-color: var(--kelp-color-primary-tint);
+}
+
+.ghost.primary:active:not(:disabled):not([aria-disabled='true']) {
+  background-color: var(--kelp-color-primary-tint-strong);
+}
+
+.ghost.secondary {
+  background-color: transparent;
+  color: var(--kelp-color-secondary);
+  border-color: transparent;
+}
+
+.ghost.secondary:hover:not(:disabled):not([aria-disabled='true']) {
+  background-color: var(--kelp-color-secondary-tint);
+}
+
+.ghost.secondary:active:not(:disabled):not([aria-disabled='true']) {
+  background-color: var(--kelp-color-secondary-tint-strong);
+}
+
+.ghost.danger {
+  background-color: transparent;
+  color: var(--kelp-color-danger);
+  border-color: transparent;
+}
+
+.ghost.danger:hover:not(:disabled):not([aria-disabled='true']) {
+  background-color: var(--kelp-color-danger-tint);
+}
+
+.ghost.danger:active:not(:disabled):not([aria-disabled='true']) {
+  background-color: var(--kelp-color-danger-tint-strong);
+}
+
+/* Link: no border, never fills, only the text color steps through the ramp */
+.link.primary {
+  background-color: transparent;
+  color: var(--kelp-color-primary);
+  border-color: transparent;
+}
+
+.link.primary:hover:not(:disabled):not([aria-disabled='true']) {
+  color: var(--kelp-color-primary-hover);
+}
+
+.link.primary:active:not(:disabled):not([aria-disabled='true']) {
+  color: var(--kelp-color-primary-active);
+}
+
+.link.secondary {
+  background-color: transparent;
+  color: var(--kelp-color-secondary);
+  border-color: transparent;
+}
+
+.link.secondary:hover:not(:disabled):not([aria-disabled='true']) {
+  color: var(--kelp-color-secondary-hover);
+}
+
+.link.secondary:active:not(:disabled):not([aria-disabled='true']) {
+  color: var(--kelp-color-secondary-active);
+}
+
+.link.danger {
+  background-color: transparent;
+  color: var(--kelp-color-danger);
+  border-color: transparent;
+}
+
+.link.danger:hover:not(:disabled):not([aria-disabled='true']) {
+  color: var(--kelp-color-danger-hover);
+}
+
+.link.danger:active:not(:disabled):not([aria-disabled='true']) {
+  color: var(--kelp-color-danger-active);
+}
+
+/* ---- Loading state ---- */
+.loading {
+  position: relative;
+  cursor: wait;
+}
+
+.spinner {
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---- Full width ---- */
+.fullWidth {
+  width: 100%;
+}
